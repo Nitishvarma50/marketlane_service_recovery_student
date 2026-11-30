@@ -1,0 +1,20 @@
+feature,family,lookback,definition,availability timestamp
+delivered_orders_6m,Purchase,Previous 6 calendar months,Count of orders placed in the lookback and known DELIVERED before cutoff,"placed_at, delivered_at and status_updated_at < month start"
+delivered_sales_6m,Purchase,Previous 6 calendar months,Sum of item line totals for those known delivered orders; excludes shipping,"placed_at, delivered_at and status_updated_at < month start"
+days_since_last_delivered_order,Purchase,Since last known delivered purchase,Days from last qualifying order placement to prediction month start,Order and delivered status known before month start
+has_prior_purchase,Purchase,Previous 6 calendar months,1 if at least one known delivered order exists; otherwise 0,Order and delivered status known before month start
+deliveries_3m,Fulfilment,Previous 3 calendar months,Count of deliveries completed in the lookback,delivered_at < month start
+late_deliveries_3m,Fulfilment,Previous 3 calendar months,Count of completed deliveries with days_late > 0,delivered_at < month start
+late_rate_3m,Fulfilment,Previous 3 calendar months,Late deliveries divided by completed deliveries; zero when no deliveries,delivered_at < month start
+tickets_3m,Support,Previous 3 calendar months,Count of tickets opened in the lookback,opened_at < month start
+open_tickets_at_start,Support,All prior tickets,Tickets opened earlier and not resolved before the cutoff,opened_at before cutoff; resolved_at used as event time
+avg_rating_6m,Feedback,Previous 6 calendar months,Average submitted customer rating; missing when there is no rating history,submitted_at < month start
+has_rating_6m,Feedback,Previous 6 calendar months,1 if at least one rating was submitted; otherwise 0,submitted_at < month start
+sessions_1m,Engagement,Previous 1 calendar month,Count of deduplicated completed sessions,session completion time < month start
+cart_events_1m,Engagement,Previous 1 calendar month,Add-to-cart events in completed sessions,session completion time < month start
+outreach_attempts_3m,Outreach,Previous 3 calendar months,Count of prior service contact attempts,contacted_at < month start
+city,Customer profile,At registration,Customer home city,Known at registration
+acquisition_channel,Customer profile,At registration,Original customer acquisition channel,Known at registration
+age_band,Customer profile,At registration,Age band recorded at signup,Known at registration
+signup_device,Customer profile,At registration,Device used at signup,Known at registration
+capacity_band,Warehouse profile,At prediction month start,Capacity band of the customer's home warehouse,Warehouse record available before cutoff
