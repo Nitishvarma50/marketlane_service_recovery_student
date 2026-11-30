@@ -43,15 +43,3 @@ customers = pd.read_csv(root / 'customers.csv', parse_dates=['registered_at'])
 orders = pd.read_csv(root / 'orders.csv', parse_dates=['placed_at', 'status_updated_at'])
 items = pd.read_csv(root / 'order_items.csv')
 ```
-
-The dataset is intentionally **not an answer key**; results are not guaranteed to follow every proposed hypothesis.
-
-## Reference inspiration, not copied data
-
-The table architecture was informed by the kinds of fields found in public Kaggle datasets, without importing any rows, identifiers, prices, distributions, or customer information:
-
-- [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) - relational order, delivery and customer-experience concepts.
-- [Instacart Market Basket Analysis](https://www.kaggle.com/c/instacart-market-basket-analysis/data) - repeat order and basket-event concepts.
-- [Retailrocket Recommender System Dataset](https://www.kaggle.com/retailrocket/ecommerce-dataset) - web event and session concepts.
-
-All customer records, orders, events, item descriptions, and associations in this pack were generated from scratch for teaching.
